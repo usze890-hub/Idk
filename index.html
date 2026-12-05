@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Phyu Sin Mon ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex;
+  justify-content: center; align-items: center; overflow: hidden;
+  background: linear-gradient(135deg,#ff9ebd,#ffe4ec);
+  font-family: Arial,sans-serif;
+}
+.card {
+  background: white; padding: 35px 20px; border-radius: 25px;
+  text-align: center; width: 90%; max-width: 390px;
+  box-shadow: 0 10px 35px #d85c8790; position: relative; z-index: 1;
+}
+.heart { font-size: 70px; animation: beat 1s infinite; }
+@keyframes beat { 50% { transform: scale(1.2); } }
+h1 { color: #ff4081; }
+p { color: #888; font-size: 18px; }
+.buttons { display: flex; justify-content: center; gap: 15px; margin-top: 30px; }
+button {
+  border: none; padding: 14px 20px; border-radius: 30px;
+  font-size: 16px; font-weight: bold; cursor: pointer;
+}
+#yes { background: #ff4081; color: white; }
+#no { background: #eee; color: #555; }
+#message {
+  display: none; color: #ff4081; font-size: 21px;
+  font-weight: bold; margin-top: 25px; line-height: 1.8;
+}
+.floating {
+  position: fixed; bottom: -30px; animation: float 6s linear infinite;
+  pointer-events: none; z-index: 0;
+}
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">❤️</div>
+  <h1>ဖြူစင်မွန်းရေ 🥺</h1>
+  <p>ကိုယ့်ကို ချစ်လားဟင်? 💗</p>
+  <div class="buttons">
+    <button id="yes" onclick="love()">ချစ်တယ် ❤️</button>
+    <button id="no">မချစ်ဘူး 🙈</button>
+  </div>
+  <div id="message">
+    Yaaayyyy!! 🥹❤️<br>
+    ဖြူစင်မွန်းရေ...<br>
+    ကိုယ်လည်း အရမ်းချစ်တယ်နော် 💕<br>
+    မင်းက ကိုယ့်ရဲ့ အချစ်ဆုံးလေးပါ 🌷
+  </div>
+</div>
+<script>
+const no = document.getElementById("no");
+function moveButton() {
+  const x = Math.random() * (window.innerWidth - no.offsetWidth - 20) + 10;
+  const y = Math.random() * (window.innerHeight - no.offsetHeight - 20) + 10;
+  no.style.position = "fixed";
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+no.addEventListener("mouseover", moveButton);
+no.addEventListener("touchstart", e => { e.preventDefault(); moveButton(); });
+function love() {
+  document.getElementById("message").style.display = "block";
+  no.style.display = "none";
+  document.querySelector("p").innerText = "ဖြူစင်မွန်းက ချစ်တယ်တဲ့ 🥹💕";
+}
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+</body>
+</html>
